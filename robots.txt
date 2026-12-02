@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.aengus.ai/sitemap.xml
+Sitemap: https://www.mameon.com/sitemap.xml
