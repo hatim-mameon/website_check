@@ -1,0 +1,152 @@
+# PROPOSED, NEVER DEPLOYED. Do not paste into .do/app.yaml and apply blind.
+#
+# These 301 redirect rules were committed to .do/app.yaml in 2026-03 (commit
+# 6ba1022, "add SEO infrastructure") and were never applied to the app. The
+# deployed spec has only the two host-routing rules. They are preserved here so
+# the intent is not lost, and kept out of app.yaml so that file stays an exact
+# export of what is live.
+#
+# They cover old Unicorn Platform URLs that may still have inbound links.
+# Before adopting any of them:
+#
+#  1. Check whether the path still receives traffic, and whether these targets
+#     are right -- /blog -> / discards every blog URL, which is the sort of
+#     redirect that quietly loses rankings if those pages have backlinks.
+#  2. Confirm prefix matching does what you expect. `prefix: /privacy` also
+#     matches /privacy.html, so the ordering comment in the original file was
+#     load-bearing and is easy to break.
+#  3. These are app-wide: they would fire on www.aengus.ai too, sending its
+#     /signup to app.mameon.com. That matches the current CTAs (every aengus.ai
+#     call-to-action already points at app.mameon.com) but is worth a decision
+#     rather than an accident.
+#  4. Add them to a copy of the live spec, `doctl apps propose` it, then apply.
+#     Host-routing rules must stay last: `authority.exact: ""` is the catch-all.
+#
+# To adopt: merge the rules below into the `ingress.rules` list in app.yaml,
+# ABOVE the two host-routing rules, then re-export app.yaml after applying.
+
+ingress:
+  rules:
+    # ── Old Unicorn Platform URL redirects (301) ──
+
+    # Section pages -> homepage anchors
+    - match:
+        path:
+          prefix: /about
+      redirect:
+        uri: /#about
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /pricing
+      redirect:
+        uri: /#pricing
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /features
+      redirect:
+        uri: /#product
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /product
+      redirect:
+        uri: /#product
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /contact
+      redirect:
+        uri: /#contactSection
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /customers
+      redirect:
+        uri: /#customers
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /testimonials
+      redirect:
+        uri: /#customers
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /how-it-works
+      redirect:
+        uri: /#about
+        redirect_code: 301
+
+    # Blog catch-all -> homepage
+    - match:
+        path:
+          prefix: /blog
+      redirect:
+        uri: /
+        redirect_code: 301
+
+    # Clean URLs -> .html equivalents
+    - match:
+        path:
+          prefix: /privacy-policy
+      redirect:
+        uri: /privacy.html
+        redirect_code: 301
+    # NOTE: /privacy prefix would also match /privacy.html, so we use exact logic:
+    # DO App Platform matches longest prefix first, so /privacy.html is served
+    # as a static file before the /privacy prefix redirect fires.
+
+    # Terms variants
+    - match:
+        path:
+          prefix: /terms-of-service
+      redirect:
+        uri: /terms.html
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /terms-and-conditions
+      redirect:
+        uri: /terms.html
+        redirect_code: 301
+
+    # Auth pages -> app subdomain
+    - match:
+        path:
+          prefix: /signup
+      redirect:
+        authority: app.mameon.com
+        uri: /
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /sign-up
+      redirect:
+        authority: app.mameon.com
+        uri: /
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /login
+      redirect:
+        authority: app.mameon.com
+        uri: /
+        redirect_code: 301
+    - match:
+        path:
+          prefix: /log-in
+      redirect:
+        authority: app.mameon.com
+        uri: /
+        redirect_code: 301
+
+    # Deleted old file
+    - match:
+        path:
+          prefix: /index-v1.html
+      redirect:
+        uri: /
+        redirect_code: 301
+
