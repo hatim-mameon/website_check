@@ -992,6 +992,12 @@ html:not(.motion) .ring-wrap{ display:grid; place-items:center; min-height:70vh;
   color:rgba(255,255,255,.82);
 }
 .tcard-who b{ color:#FFFFFF; font-weight:600; }
+/* A testimonial three times the usual length: size its type off the card's own
+   width (cqw), not the viewport's, so the block shrinks with the card and stays
+   under the caption at the top whatever size the carousel deals the card. */
+.tcard.long .tcard-body{ container-type:inline-size; }
+.tcard.long .tcard-body blockquote{ font-size:clamp(9.5px,4.6cqw,15px); line-height:1.3; }
+.tcard.long .tcard-who{ margin-top:.8em; font-size:clamp(9px,3.7cqw,11.5px); line-height:1.4; }
 
 @media (max-width:760px){
   /* One card at a time on a phone, with the next one's edge showing. */
@@ -1364,14 +1370,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="tcar-view" id="tcarView" tabindex="0" role="group" aria-label="Customer stories, scrollable">
        <div class="tcar-track" id="tcarTrack">
-        <figure class="tcard">
-          <img class="photo" data-src="story_tigre.jpg" alt="" width="1152" height="2048" loading="lazy" decoding="async">
-          <figcaption class="tcard-top"><b>01</b> · <span>Tigre</span></figcaption>
+        <!-- 1000x550 landscape in a 0.618 card: cover shows a 34% band of the
+             width. 76% centres it on the woman raising her hand (face ~62%,
+             hand ~76%). -->
+        <figure class="tcard long">
+          <img class="photo" data-src="img/story_ackerman.jpg" alt="" width="1000" height="550"
+               style="object-position:76% 50%" loading="lazy" decoding="async">
+          <figcaption class="tcard-top"><b>01</b> · <span>Ackerman Institute</span></figcaption>
           <div class="tcard-body">
-            <blockquote>“We just pasted in our URL and Aengus.ai understood our brand
-              immediately. From there creating campaigns was simple and the best
-              thing is that it was absolutely free.”</blockquote>
-            <p class="tcard-who"><b>Peter O'Regan</b><br>CEO, Tigre</p>
+            <blockquote>“Aengus.ai has been incredibly easy and intuitive to use. I especially
+              appreciate how quickly I can take an idea and turn it into a full social
+              media campaign, with thoughtful captions, strong visuals, and content that
+              feels polished and usable right away. Being able to create the content and
+              then schedule it to post directly from Aengus.ai is a huge time-saver and makes
+              the entire process feel seamless. It’s a really helpful tool for keeping
+              our social media consistent without adding more complexity to the workflow.”</blockquote>
+            <p class="tcard-who"><b>Alisa Zarrin</b><br>Senior Director of Continuing Education
+              and Digital Marketing, Ackerman Institute for the Family</p>
           </div>
         </figure>
 
